@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Memory Match</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Register service worker (iOS ignores SW when launched from Home Screen, but useful elsewhere)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">🧠 Memory Match</div>
+      <div class="stats">
+        <span id="moves">0</span> moves •
+        <span id="time">0:00</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label>
+        Size:
+        <select id="sizeSelect" aria-label="Board size">
+          <option value="4x3">4×3 (Easy)</option>
+          <option value="4x4" selected>4×4 (Normal)</option>
+          <option value="5x4">5×4 (Hard)</option>
+          <option value="6x4">6×4 (Expert)</option>
+        </select>
+      </label>
+      <label>
+        Theme:
+        <select id="themeSelect" aria-label="Emoji theme">
+          <option value="classic" selected>Classic</option>
+          <option value="animals">Animals</option>
+          <option value="food">Food</option>
+          <option value="sports">Sports</option>
+          <option value="space">Space</option>
+        </select>
+      </label>
+      <button id="newGameBtn" class="btn">New Game</button>
+    </section>
+
+    <main id="board" class="board" aria-live="polite" aria-label="Memory board"></main>
+
+    <section id="summary" class="summary hidden" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <div class="card">
+        <h2 id="summaryTitle">🎉 You win!</h2>
+        <p id="summaryStats"></p>
+        <div class="actions">
+          <button id="playAgainBtn" class="btn primary">Play Again</button>
+          <button id="shareBtn" class="btn">Share</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
